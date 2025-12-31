@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mutlu Yıllar Pofuduk Kuzum</title>
+
+<style>
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background: radial-gradient(circle at bottom,#020111,#000);
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* ORTA YAZI */
+.message{
+    position:absolute;
+    top:35%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:#fff;
+    z-index:10;
+    animation:glow 2s infinite alternate;
+}
+.message h1{ font-size:46px; }
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #ffb74d;}
+    to{ text-shadow:0 0 40px #ff5722;}
+}
+
+/* BUTON */
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(135deg,#ff5f9e,#ff9966);
+    color:#fff;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+button:hover{ transform:scale(1.05); }
+
+/* FOTO */
+.photo{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:none;
+    z-index:20;
+    animation:fadeIn 1.2s ease forwards;
+}
+.photo img{
+    max-width:85vw;
+    max-height:70vh;
+    border-radius:20px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.7);
+}
+@keyframes fadeIn{
+    from{opacity:0; transform:translate(-50%,-50%) scale(0.85);}
+    to{opacity:1; transform:translate(-50%,-50%) scale(1);}
+}
+
+/* KALPLER */
+.heart{
+    position:absolute;
+    color:rgba(255,105,180,0.7);
+    font-size:20px;
+    animation:float 9s linear infinite;
+}
+@keyframes float{
+    from{ transform:translateY(0); opacity:0;}
+    to{ transform:translateY(-900px); opacity:1;}
+}
+
+/* PAPATYALAR */
+.daisy-field{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:160px;
+    display:flex;
+    justify-content:space-around;
+    align-items:flex-end;
+    z-index:5;
+}
+.daisy{
+    position:relative;
+    width:70px;
+    height:70px;
+    animation:sway 4s ease-in-out infinite;
+}
+@keyframes sway{
+    0%,100%{ transform:rotate(-5deg);}
+    50%{ transform:rotate(5deg);}
+}
+.petal{
+    position:absolute;
+    width:18px;
+    height:35px;
+    background:#fff;
+    border-radius:50%;
+    top:0;
+    left:26px;
+    transform-origin:50% 100%;
+}
+.center{
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:#ffeb3b;
+    border-radius:50%;
+    top:24px;
+    left:24px;
+}
+.petal:nth-child(1){transform:rotate(0deg);}
+.petal:nth-child(2){transform:rotate(45deg);}
+.petal:nth-child(3){transform:rotate(90deg);}
+.petal:nth-child(4){transform:rotate(135deg);}
+.petal:nth-child(5){transform:rotate(180deg);}
+.petal:nth-child(6){transform:rotate(225deg);}
+.petal:nth-child(7){transform:rotate(270deg);}
+.petal:nth-child(8){transform:rotate(315deg);}
+
+/* HAVAİ FİŞEK */
+.rocket{
+    position:absolute;
+    bottom:0;
+    width:3px;
+    height:12px;
+    background:#fff;
+    animation:launch 1.4s ease-out forwards;
+}
+@keyframes launch{ to{ bottom:70%; opacity:0;} }
+
+.spark{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:currentColor;
+    animation:spark 1.4s ease-out forwards;
+}
+@keyframes spark{
+    to{ transform:translate(var(--x),var(--y)); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="message">
+    <h1>🎉 Mutlu Yıllar<br>Pofuduk Kuzum 💖</h1>
+    <button onclick="showLove()">💖 Dokun ve Aşkı Gör 💖</button>
+</div>
+
+<div class="photo" id="photo">
+    <img src="ask.jpg" alt="Aşk">
+</div>
+
+<div class="daisy-field">
+    <div class="daisy">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+    <div class="daisy">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+    <div class="daisy">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+</div>
+
+<audio autoplay loop>
+    <source src="yuregimden-tut.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showLove(){
+    document.getElementById("photo").style.display="block";
+}
+
+/* KALP */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),9000);
+},700);
+
+/* HAVAİ FİŞEK */
+function firework(){
+    const r=document.createElement("div");
+    r.className="rocket";
+    r.style.left=Math.random()*100+"%";
+    document.body.appendChild(r);
+
+    setTimeout(()=>{
+        const colors=["#ff5252","#ffeb3b","#69f0ae","#40c4ff","#e040fb"];
+        for(let i=0;i<28;i++){
+            const s=document.createElement("div");
+            s.className="spark";
+            s.style.color=colors[Math.floor(Math.random()*colors.length)];
+            const a=Math.random()*2*Math.PI;
+            const d=Math.random()*120+40;
+            s.style.setProperty("--x",Math.cos(a)*d+"px");
+            s.style.setProperty("--y",Math.sin(a)*d+"px");
+            s.style.left=r.style.left;
+            s.style.bottom="70%";
+            document.body.appendChild(s);
+            setTimeout(()=>s.remove(),1400);
+        }
+        r.remove();
+    },1400);
+}
+setInterval(firework,1000);
+</script>
+
+</body>
+</html>
